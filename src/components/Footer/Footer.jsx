@@ -2,7 +2,7 @@ import React from "react";
 import style from "./Footer.module.css";
 import disco from "../../assets/images/disco.png";
 import unimib from "../../assets/images/unimib.jpg";
-import {NavLink} from "react-router-dom";
+import {NavLink} from "react-router";
 
 function Footer(props) {
     const {courseName, courseLink, navItems} = props;

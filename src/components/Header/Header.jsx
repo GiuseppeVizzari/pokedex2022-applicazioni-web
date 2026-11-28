@@ -6,7 +6,7 @@ import {
     NavbarToggler,
     NavItem
 } from 'reactstrap';
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import style from "./Header.module.css";
 import LoginButton from "../LoginButton/LoginButton";
 import LogoutButton from "../LogoutButton/LogoutButton";

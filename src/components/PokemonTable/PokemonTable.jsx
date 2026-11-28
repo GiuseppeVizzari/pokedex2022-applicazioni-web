@@ -2,7 +2,7 @@ import React from "react";
 import PokemonType from "../PokemonType/PokemonType";
 import style from "./PokemonTable.module.css";
 import {getPokemonImage, pokemonDefaultImage} from "../../utility/utility";
-import {NavLink} from "react-router-dom";
+import {NavLink} from "react-router";
 
 function PokemonTable(props) {
     const {pokemonList} = props;

@@ -25,10 +25,13 @@ const LogoutButton = () => {
     }
 
     const handleLogout = () => {
-        // Redirect back to the current page after logout
+        const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+            ? import.meta.env.BASE_URL
+            : `${import.meta.env.BASE_URL}/`;
+        // Redirect back to the app base URL after logout
         logout({
             logoutParams: {
-                returnTo: window.location.origin + window.location.pathname
+                returnTo: window.location.origin + baseUrl
             }
         });
     };

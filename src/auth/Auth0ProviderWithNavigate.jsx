@@ -1,17 +1,25 @@
 import React from 'react';
 import { Auth0Provider } from '@auth0/auth0-react';
+import { useNavigate } from 'react-router';
 
 /**
- * Auth0Provider wrapper that works with HashRouter
+ * Auth0Provider wrapper that works with BrowserRouter
  * For GitHub Pages deployment with nested base path
  */
 export const Auth0ProviderWithNavigate = ({ children }) => {
+    const navigate = useNavigate();
     const domain = import.meta.env.VITE_AUTH0_DOMAIN;
     const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
 
-    // For HashRouter, Auth0 redirects to the base URL (without hash)
-    // React Router will then handle the hash-based navigation
-    const redirectUri = window.location.origin + window.location.pathname;
+    // Pin redirect_uri to the app base URL so Auth0 callback validation works from any route
+    const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+        ? import.meta.env.BASE_URL
+        : `${import.meta.env.BASE_URL}/`;
+    const redirectUri = window.location.origin + baseUrl;
+
+    const onRedirectCallback = (appState) => {
+        navigate(appState?.returnTo || '/', { replace: true });
+    };
 
     // Show error if configuration is missing
     if (!domain || !clientId) {
@@ -36,6 +44,7 @@ export const Auth0ProviderWithNavigate = ({ children }) => {
             authorizationParams={{
                 redirect_uri: redirectUri,
             }}
+            onRedirectCallback={onRedirectCallback}
             useRefreshTokens={true}
             cacheLocation="localstorage"
         >

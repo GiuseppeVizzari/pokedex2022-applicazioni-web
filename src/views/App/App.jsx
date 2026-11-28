@@ -1,7 +1,7 @@
 import React from "react";
 import MainTemplate from "../../components/MainTemplate/MainTemplate";
 import Home from "../Home/Home";
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router';
 import Pokedex from "../Pokedex/Pokedex";
 import Info from "../Info/Info";
 import NotFound from "../NotFound/NotFound";

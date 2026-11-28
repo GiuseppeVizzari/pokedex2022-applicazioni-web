@@ -1,7 +1,7 @@
 import React from "react";
 import PokemonCardsGrid from "../../components/PokemonCardsGrid/PokemonCardsGrid";
 import PokemonListData from "../../assets/data/pokedex";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 
 
 function Home() {

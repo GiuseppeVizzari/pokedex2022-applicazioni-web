@@ -8,7 +8,7 @@ import {
     zeroPad
 } from "../../utility/utility";
 import PokemonType from "../../components/PokemonType/PokemonType";
-import {NavLink, useParams, Navigate} from "react-router-dom";
+import {NavLink, useParams, Navigate} from "react-router";
 import style from "./PokemonDetail.module.css";
 
 

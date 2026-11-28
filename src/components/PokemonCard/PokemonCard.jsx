@@ -3,7 +3,7 @@ import PokemonType from "../PokemonType/PokemonType";
 import {Card, CardBody, CardImg, CardText, CardTitle} from "reactstrap";
 import style from "./PokemonCard.module.css";
 import {pokemonDefaultImage, zeroPad} from "../../utility/utility";
-import {NavLink} from "react-router-dom";
+import {NavLink} from "react-router";
 
 function PokemonCard(props) {
     const {name, number, image, types} = props;
